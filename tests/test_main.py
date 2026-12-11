@@ -1,16 +1,20 @@
+import itertools
+
 import pytest
 from fastapi.testclient import TestClient
 
-from main import app, employees
+import main
+from main import app
 
 client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
 def reset_store():
-    employees.clear()
+    main.employees.clear()
+    main._id_seq = itertools.count(1)
     yield
-    employees.clear()
+    main.employees.clear()
 
 
 def make_employee(**overrides):

@@ -1,3 +1,5 @@
+import itertools
+
 from fastapi import FastAPI, HTTPException, Query, status
 from pydantic import BaseModel, EmailStr, Field
 
@@ -33,10 +35,11 @@ class Employee(EmployeeBase):
 
 
 employees: dict[int, Employee] = {}
+_id_seq = itertools.count(1)
 
 
 def _next_id() -> int:
-    return max(employees, default=0) + 1
+    return next(_id_seq)
 
 
 def _find_by_email(email: str) -> Employee | None:

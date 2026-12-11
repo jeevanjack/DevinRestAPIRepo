@@ -30,6 +30,18 @@ Interactive API docs (Swagger UI) are available at http://127.0.0.1:8000/docs on
 
 Employee fields: `name`, `email`, `department`, `role`, `salary` — validated with Pydantic.
 
+## Run the UI
+
+```bash
+streamlit run ui.py
+```
+
+The Streamlit app (http://localhost:8501) lets you add, browse, filter, update, and delete employees. By default it talks to the FastAPI app in-process — no separate API server needed. To use a running API instead:
+
+```bash
+EMPLOYEE_API_URL=http://127.0.0.1:8000 streamlit run ui.py
+```
+
 ## Tests
 
 ```bash
